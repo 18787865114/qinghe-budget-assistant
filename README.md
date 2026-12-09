@@ -37,6 +37,8 @@
 仅使用Python标准库和自编模拟样本。无第三方代码、数据集、模型或外部服务。课程原型仅在本机回环地址提供服务，未部署公网。分类器以小型人工构造语料训练，测试结果不代表真实用户泛化能力；预算规则为演示阈值；没有账号、权限、多用户隔离、加密、备份和生产级安全。AI结果可能误分，页面保留人工修改。
 
 ## Git提交和交付
+GitHub公开仓库地址为 https://github.com/18787865114/qinghe-budget-assistant 。默认分支为 `main`，可下载ZIP源码或通过 `git clone https://github.com/18787865114/qinghe-budget-assistant.git` 获取。
+
 仓库从2026年12月9日导入本地交付源码快照开始记录Git提交。提交日期与内容反映实际操作，早期制作过程未包含在源码包中。运行 `git remote -v` 查看远端仓库地址，运行 `git rev-parse HEAD` 获取当前完整Commit ID。
 
 ## 本轮交付范围
