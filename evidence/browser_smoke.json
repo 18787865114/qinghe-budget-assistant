@@ -1,16 +1,50 @@
 {
-  "browser": "Chrome / Playwright",
+  "run_at": "2026-12-09T16:07:37.515Z",
+  "browser": "Microsoft Edge / CUA",
   "desktop": "1440x1100",
   "mobile": "390x844",
+  "method": "Actual browser interaction against a separate runtime copy of the final source",
   "checks": [
-    "页面加载",
-    "AI建议",
-    "保存流水与月度统计",
-    "人工复核",
-    "预算调整",
-    "目标更新",
-    "零金额校验",
-    "移动端无页面溢出"
+    {
+      "check": "Initial dashboard has 8 records and total 232",
+      "passed": true
+    },
+    {
+      "check": "Coffee description receives AI category confidence and keywords",
+      "passed": true
+    },
+    {
+      "check": "Save 22 then total becomes 254 and pending count 1",
+      "passed": true
+    },
+    {
+      "check": "Human correction to learning retains AI dining and clears pending",
+      "passed": true
+    },
+    {
+      "check": "Pending-only filter becomes empty after confirmation",
+      "passed": true
+    },
+    {
+      "check": "Unknown vocabulary shows manual confirmation warning",
+      "passed": true
+    },
+    {
+      "check": "Zero amount rejected by browser constraint validation",
+      "passed": true
+    },
+    {
+      "check": "Budget and goal changes survive page reload",
+      "passed": true
+    },
+    {
+      "check": "390px viewport has no document horizontal overflow",
+      "passed": true,
+      "actual": {
+        "viewport": 390,
+        "document": 375
+      }
+    }
   ],
   "passed": true,
   "page_errors": []

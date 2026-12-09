@@ -1,0 +1,155 @@
+{
+  "run_at": "2026-12-10T00:02:06.074918+08:00",
+  "environment": "Windows 11, Python 3.12.16",
+  "method": "HTTP/API rehearsal with an isolated temporary SQLite database",
+  "checks": [
+    {
+      "check": "初始化8笔模拟流水，总额232元",
+      "passed": true,
+      "actual": 232.0
+    },
+    {
+      "check": "AI返回类别置信度和依据词",
+      "passed": true,
+      "actual": {
+        "category": "餐饮",
+        "confidence": 0.9665,
+        "alternatives": [
+          {
+            "category": "餐饮",
+            "confidence": 0.9665
+          },
+          {
+            "category": "生活缴费",
+            "confidence": 0.0071
+          },
+          {
+            "category": "交通",
+            "confidence": 0.0069
+          }
+        ],
+        "keywords": [
+          "咖啡",
+          "啡店",
+          "店美",
+          "美式",
+          "式咖"
+        ],
+        "known_token_count": 6,
+        "needs_review": false
+      }
+    },
+    {
+      "check": "保存后待复核",
+      "passed": true,
+      "actual": {
+        "id": 9,
+        "prediction": {
+          "category": "餐饮",
+          "confidence": 0.9665,
+          "alternatives": [
+            {
+              "category": "餐饮",
+              "confidence": 0.9665
+            },
+            {
+              "category": "生活缴费",
+              "confidence": 0.0071
+            },
+            {
+              "category": "交通",
+              "confidence": 0.0069
+            }
+          ],
+          "keywords": [
+            "咖啡",
+            "啡店",
+            "店美",
+            "美式",
+            "式咖"
+          ],
+          "known_token_count": 6,
+          "needs_review": false
+        },
+        "category": "餐饮",
+        "needs_review": true
+      }
+    },
+    {
+      "check": "新增后总额254元",
+      "passed": true,
+      "actual": 254.0
+    },
+    {
+      "check": "人工复核保留AI建议并清除待复核",
+      "passed": true,
+      "actual": {
+        "id": 9,
+        "description": "咖啡店美式咖啡",
+        "amount": 22.0,
+        "category": "学习",
+        "ai_category": "餐饮",
+        "confidence": 0.9665,
+        "needs_review": 0,
+        "created_at": "2026-12-10 00:02:04"
+      }
+    },
+    {
+      "check": "零金额返回400",
+      "passed": true,
+      "actual": {
+        "error": "金额须在0.01至1000000元之间"
+      }
+    },
+    {
+      "check": "未知词提示人工确认",
+      "passed": true,
+      "actual": {
+        "category": "餐饮",
+        "confidence": 0.1667,
+        "alternatives": [
+          {
+            "category": "餐饮",
+            "confidence": 0.1667
+          },
+          {
+            "category": "交通",
+            "confidence": 0.1667
+          },
+          {
+            "category": "学习",
+            "confidence": 0.1667
+          }
+        ],
+        "keywords": [],
+        "known_token_count": 0,
+        "needs_review": true
+      }
+    },
+    {
+      "check": "预算更新成功",
+      "passed": true,
+      "actual": 200
+    },
+    {
+      "check": "目标更新成功",
+      "passed": true,
+      "actual": 200
+    },
+    {
+      "check": "服务重启后流水预算目标仍可查询",
+      "passed": true,
+      "actual": {
+        "total": 254.0,
+        "budget": 200.0,
+        "saved": 100.0
+      }
+    },
+    {
+      "check": "重置恢复初始8笔232元",
+      "passed": true,
+      "actual": 232.0
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: qinghe-budget-assistant
+    runtime: python
+    plan: free
+    buildCommand: python -m compileall -q server.py classifier.py
+    startCommand: python server.py --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8

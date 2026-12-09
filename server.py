@@ -228,14 +228,15 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='青禾预算助手，本机课程原型')
+    parser.add_argument('--host', default='127.0.0.1', help='监听地址，部署时可指定0.0.0.0')
     parser.add_argument('--port', type=int, default=8765)
     parser.add_argument('--reset', action='store_true', help='清除模拟记录后重新初始化')
     parser.add_argument('--init-only', action='store_true', help='初始化后退出')
     args = parser.parse_args()
     init_db(args.reset)
     if not args.init_only:
-        print(f'青禾预算助手 http://127.0.0.1:{args.port}', flush=True)
+        print(f'青禾预算助手 http://{args.host}:{args.port}', flush=True)
         try:
-            ThreadingHTTPServer(('127.0.0.1', args.port), Handler).serve_forever()
+            ThreadingHTTPServer((args.host, args.port), Handler).serve_forever()
         except KeyboardInterrupt:
             print('服务已停止')
