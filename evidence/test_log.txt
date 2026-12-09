@@ -1,0 +1,116 @@
+test_body_array (test_system.SystemTests.test_body_array) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/classify HTTP/1.1" 400 -
+ok
+test_bool_amount (test_system.SystemTests.test_bool_amount) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/transactions HTTP/1.1" 400 -
+ok
+test_budget_categories (test_system.SystemTests.test_budget_categories) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "GET /api/dashboard HTTP/1.1" 200 -
+ok
+test_budget_invalid_category (test_system.SystemTests.test_budget_invalid_category) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/budgets HTTP/1.1" 400 -
+ok
+test_budget_negative (test_system.SystemTests.test_budget_negative) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/budgets HTTP/1.1" 400 -
+ok
+test_budget_update_and_zero_limit (test_system.SystemTests.test_budget_update_and_zero_limit) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/budgets HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 22:02:03] "GET /api/dashboard HTTP/1.1" 200 -
+ok
+test_create_persists_and_manual_review (test_system.SystemTests.test_create_persists_and_manual_review) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/transactions HTTP/1.1" 201 -
+127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/transactions/9/category HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 22:02:03] "GET /api/dashboard HTTP/1.1" 200 -
+ok
+test_database_hidden (test_system.SystemTests.test_database_hidden) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "GET /data/budget_buddy.db HTTP/1.1" 404 -
+ok
+test_description_array (test_system.SystemTests.test_description_array) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/classify HTTP/1.1" 400 -
+ok
+test_description_at_limit (test_system.SystemTests.test_description_at_limit) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/classify HTTP/1.1" 200 -
+ok
+test_description_null (test_system.SystemTests.test_description_null) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/classify HTTP/1.1" 400 -
+ok
+test_disclaimer (test_system.SystemTests.test_disclaimer) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "GET /api/dashboard HTTP/1.1" 200 -
+ok
+test_empty_description (test_system.SystemTests.test_empty_description) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/classify HTTP/1.1" 400 -
+ok
+test_evaluation_is_reproducible (test_system.SystemTests.test_evaluation_is_reproducible) ... ok
+test_excess_precision (test_system.SystemTests.test_excess_precision) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/transactions HTTP/1.1" 400 -
+ok
+test_goal (test_system.SystemTests.test_goal) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "GET /api/dashboard HTTP/1.1" 200 -
+ok
+test_goal_exceeds_target (test_system.SystemTests.test_goal_exceeds_target) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/goal HTTP/1.1" 400 -
+ok
+test_goal_invalid_month (test_system.SystemTests.test_goal_invalid_month) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/goal HTTP/1.1" 400 -
+ok
+test_goal_update (test_system.SystemTests.test_goal_update) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/goal HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 22:02:03] "GET /api/dashboard HTTP/1.1" 200 -
+ok
+test_goal_zero_target (test_system.SystemTests.test_goal_zero_target) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/goal HTTP/1.1" 400 -
+ok
+test_health (test_system.SystemTests.test_health) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "GET /api/health HTTP/1.1" 200 -
+ok
+test_history_pagination_and_pending_filter (test_system.SystemTests.test_history_pagination_and_pending_filter) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "GET /api/dashboard?review=1 HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 22:02:03] "GET /api/dashboard?review=1&page=2 HTTP/1.1" 200 -
+ok
+test_home (test_system.SystemTests.test_home) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "GET / HTTP/1.1" 200 -
+ok
+test_infinite_amount (test_system.SystemTests.test_infinite_amount) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/transactions HTTP/1.1" 400 -
+ok
+test_invalid_amount (test_system.SystemTests.test_invalid_amount) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/transactions HTTP/1.1" 400 -
+ok
+test_invalid_category (test_system.SystemTests.test_invalid_category) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/transactions HTTP/1.1" 400 -
+ok
+test_invalid_page_rejected (test_system.SystemTests.test_invalid_page_rejected) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "GET /api/dashboard?page=0 HTTP/1.1" 400 -
+127.0.0.1 - - [08/Dec/2026 22:02:03] "GET /api/dashboard?page=-1 HTTP/1.1" 400 -
+127.0.0.1 - - [08/Dec/2026 22:02:03] "GET /api/dashboard?page=word HTTP/1.1" 400 -
+ok
+test_large_amount (test_system.SystemTests.test_large_amount) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/transactions HTTP/1.1" 400 -
+ok
+test_long_description (test_system.SystemTests.test_long_description) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/classify HTTP/1.1" 400 -
+ok
+test_malformed_json (test_system.SystemTests.test_malformed_json) ... 127.0.0.1 - - [08/Dec/2026 22:02:03] "POST /api/classify HTTP/1.1" 400 -
+ok
+test_maximum_amount (test_system.SystemTests.test_maximum_amount) ... 127.0.0.1 - - [08/Dec/2026 22:02:04] "POST /api/transactions HTTP/1.1" 201 -
+ok
+test_minimum_amount (test_system.SystemTests.test_minimum_amount) ... 127.0.0.1 - - [08/Dec/2026 22:02:04] "POST /api/transactions HTTP/1.1" 201 -
+ok
+test_missing_route (test_system.SystemTests.test_missing_route) ... 127.0.0.1 - - [08/Dec/2026 22:02:04] "GET /api/nope HTTP/1.1" 404 -
+ok
+test_nan_amount (test_system.SystemTests.test_nan_amount) ... 127.0.0.1 - - [08/Dec/2026 22:02:04] "POST /api/transactions HTTP/1.1" 400 -
+ok
+test_negative_amount (test_system.SystemTests.test_negative_amount) ... 127.0.0.1 - - [08/Dec/2026 22:02:04] "POST /api/transactions HTTP/1.1" 400 -
+ok
+test_null_amount (test_system.SystemTests.test_null_amount) ... 127.0.0.1 - - [08/Dec/2026 22:02:04] "POST /api/transactions HTTP/1.1" 400 -
+ok
+test_old_month_excluded (test_system.SystemTests.test_old_month_excluded) ... 127.0.0.1 - - [08/Dec/2026 22:02:04] "GET /api/dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 22:02:04] "GET /api/dashboard HTTP/1.1" 200 -
+ok
+test_page_out_of_range_clamped (test_system.SystemTests.test_page_out_of_range_clamped) ... 127.0.0.1 - - [08/Dec/2026 22:02:04] "GET /api/dashboard?page=999999 HTTP/1.1" 200 -
+ok
+test_prediction_contract (test_system.SystemTests.test_prediction_contract) ... 127.0.0.1 - - [08/Dec/2026 22:02:04] "POST /api/classify HTTP/1.1" 200 -
+ok
+test_recent_limit_does_not_truncate_monthly_total (test_system.SystemTests.test_recent_limit_does_not_truncate_monthly_total) ... 127.0.0.1 - - [08/Dec/2026 22:02:04] "GET /api/dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 22:02:04] "GET /api/dashboard HTTP/1.1" 200 -
+ok
+test_request_too_large (test_system.SystemTests.test_request_too_large) ... 127.0.0.1 - - [08/Dec/2026 22:02:04] "POST /api/classify HTTP/1.1" 413 -
+ok
+test_review_invalid_category (test_system.SystemTests.test_review_invalid_category) ... 127.0.0.1 - - [08/Dec/2026 22:02:04] "POST /api/transactions/1/category HTTP/1.1" 400 -
+ok
+test_review_invalid_id (test_system.SystemTests.test_review_invalid_id) ... 127.0.0.1 - - [08/Dec/2026 22:02:04] "POST /api/transactions/a/category HTTP/1.1" 404 -
+ok
+test_review_missing_record (test_system.SystemTests.test_review_missing_record) ... 127.0.0.1 - - [08/Dec/2026 22:02:04] "POST /api/transactions/999999/category HTTP/1.1" 404 -
+ok
+test_seed_is_idempotent (test_system.SystemTests.test_seed_is_idempotent) ... 127.0.0.1 - - [08/Dec/2026 22:02:04] "GET /api/dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 22:02:04] "GET /api/dashboard HTTP/1.1" 200 -
+ok
+test_source_hidden (test_system.SystemTests.test_source_hidden) ... 127.0.0.1 - - [08/Dec/2026 22:02:04] "GET /server.py HTTP/1.1" 404 -
+ok
+test_tiny_amount (test_system.SystemTests.test_tiny_amount) ... 127.0.0.1 - - [08/Dec/2026 22:02:04] "POST /api/transactions HTTP/1.1" 400 -
+ok
+test_traversal_blocked (test_system.SystemTests.test_traversal_blocked) ... 127.0.0.1 - - [08/Dec/2026 22:02:04] "GET /static/../server.py HTTP/1.1" 404 -
+ok
+test_unknown_text_requires_review (test_system.SystemTests.test_unknown_text_requires_review) ... 127.0.0.1 - - [08/Dec/2026 22:02:04] "POST /api/classify HTTP/1.1" 200 -
+ok
+test_whitespace_description (test_system.SystemTests.test_whitespace_description) ... 127.0.0.1 - - [08/Dec/2026 22:02:04] "POST /api/classify HTTP/1.1" 400 -
+ok
+test_zero_amount (test_system.SystemTests.test_zero_amount) ... 127.0.0.1 - - [08/Dec/2026 22:02:04] "POST /api/transactions HTTP/1.1" 400 -
+ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 0.976s
+
+OK

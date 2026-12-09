@@ -1,0 +1,315 @@
+{
+  "run_at": "2026-12-08T22:02:04",
+  "environment": "Windows 11, Python 3.12.16",
+  "database": "temporary isolated SQLite",
+  "total": 51,
+  "passed": 51,
+  "records": [
+    {
+      "test": "test_body_array",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/classify 返回 HTTP 400"
+    },
+    {
+      "test": "test_bool_amount",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/transactions 返回 HTTP 400"
+    },
+    {
+      "test": "test_budget_categories",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "数据库预算覆盖约定的六个类别"
+    },
+    {
+      "test": "test_budget_invalid_category",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/budgets 返回 HTTP 400"
+    },
+    {
+      "test": "test_budget_negative",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/budgets 返回 HTTP 400"
+    },
+    {
+      "test": "test_budget_update_and_zero_limit",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "可保存零额度，有支出时标记超预算"
+    },
+    {
+      "test": "test_create_persists_and_manual_review",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "HTTP 201，数据持久化；人工更正后类别更新且清除待复核"
+    },
+    {
+      "test": "test_database_hidden",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/data/budget_buddy.db 返回 HTTP 404"
+    },
+    {
+      "test": "test_description_array",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/classify 返回 HTTP 400"
+    },
+    {
+      "test": "test_description_at_limit",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/classify 返回 HTTP 200"
+    },
+    {
+      "test": "test_description_null",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/classify 返回 HTTP 400"
+    },
+    {
+      "test": "test_disclaimer",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "返回说明包含模拟数据提示"
+    },
+    {
+      "test": "test_empty_description",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/classify 返回 HTTP 400"
+    },
+    {
+      "test": "test_evaluation_is_reproducible",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "连续两次评估结果一致，固定留出12条"
+    },
+    {
+      "test": "test_excess_precision",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/transactions 返回 HTTP 400"
+    },
+    {
+      "test": "test_goal",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "模拟目标金额大于零"
+    },
+    {
+      "test": "test_goal_exceeds_target",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/goal 返回 HTTP 400"
+    },
+    {
+      "test": "test_goal_invalid_month",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/goal 返回 HTTP 400"
+    },
+    {
+      "test": "test_goal_update",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "目标修改后重新查询仍有保存的金额"
+    },
+    {
+      "test": "test_goal_zero_target",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/goal 返回 HTTP 400"
+    },
+    {
+      "test": "test_health",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "健康检查返回status=ok"
+    },
+    {
+      "test": "test_history_pagination_and_pending_filter",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "断言全部满足，状态、数据或指标符合测试代码中的约束"
+    },
+    {
+      "test": "test_home",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "HTTP 200，HTML包含作品名称"
+    },
+    {
+      "test": "test_infinite_amount",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/transactions 返回 HTTP 400"
+    },
+    {
+      "test": "test_invalid_amount",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/transactions 返回 HTTP 400"
+    },
+    {
+      "test": "test_invalid_category",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/transactions 返回 HTTP 400"
+    },
+    {
+      "test": "test_invalid_page_rejected",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "断言全部满足，状态、数据或指标符合测试代码中的约束"
+    },
+    {
+      "test": "test_large_amount",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/transactions 返回 HTTP 400"
+    },
+    {
+      "test": "test_long_description",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/classify 返回 HTTP 400"
+    },
+    {
+      "test": "test_malformed_json",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "非法JSON返回HTTP 400"
+    },
+    {
+      "test": "test_maximum_amount",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/transactions 返回 HTTP 201"
+    },
+    {
+      "test": "test_minimum_amount",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/transactions 返回 HTTP 201"
+    },
+    {
+      "test": "test_missing_route",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/nope 返回 HTTP 404"
+    },
+    {
+      "test": "test_nan_amount",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/transactions 返回 HTTP 400"
+    },
+    {
+      "test": "test_negative_amount",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/transactions 返回 HTTP 400"
+    },
+    {
+      "test": "test_null_amount",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/transactions 返回 HTTP 400"
+    },
+    {
+      "test": "test_old_month_excluded",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "历史月份流水不进入本月总额"
+    },
+    {
+      "test": "test_page_out_of_range_clamped",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "断言全部满足，状态、数据或指标符合测试代码中的约束"
+    },
+    {
+      "test": "test_prediction_contract",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "已知餐饮文本返回餐饮类别、合法概率及依据词"
+    },
+    {
+      "test": "test_recent_limit_does_not_truncate_monthly_total",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "新增35条后列表上限30，月度合计完整增加35元"
+    },
+    {
+      "test": "test_request_too_large",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "10001字节请求返回HTTP 413"
+    },
+    {
+      "test": "test_review_invalid_category",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/transactions/1/category 返回 HTTP 400"
+    },
+    {
+      "test": "test_review_invalid_id",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/transactions/a/category 返回 HTTP 404"
+    },
+    {
+      "test": "test_review_missing_record",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/transactions/999999/category 返回 HTTP 404"
+    },
+    {
+      "test": "test_seed_is_idempotent",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "重复初始化不增加已有流水"
+    },
+    {
+      "test": "test_source_hidden",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/server.py 返回 HTTP 404"
+    },
+    {
+      "test": "test_tiny_amount",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/transactions 返回 HTTP 400"
+    },
+    {
+      "test": "test_traversal_blocked",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/static/../server.py 返回 HTTP 404"
+    },
+    {
+      "test": "test_unknown_text_requires_review",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "未见词置信度小于0.45，标记人工复核"
+    },
+    {
+      "test": "test_whitespace_description",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/classify 返回 HTTP 400"
+    },
+    {
+      "test": "test_zero_amount",
+      "actual": "PASS",
+      "result": "通过",
+      "expected": "/api/transactions 返回 HTTP 400"
+    }
+  ]
+}

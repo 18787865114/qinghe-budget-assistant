@@ -1,0 +1,17 @@
+{
+  "browser": "Chrome / Playwright",
+  "desktop": "1440x1100",
+  "mobile": "390x844",
+  "checks": [
+    "页面加载",
+    "AI建议",
+    "保存流水与月度统计",
+    "人工复核",
+    "预算调整",
+    "目标更新",
+    "零金额校验",
+    "移动端无页面溢出"
+  ],
+  "passed": true,
+  "page_errors": []
+}

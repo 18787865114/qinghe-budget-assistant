@@ -1,0 +1,156 @@
+{
+  "train_size": 36,
+  "test_size": 12,
+  "accuracy": 0.6667,
+  "macro_f1": 0.6722,
+  "per_class_recall": {
+    "餐饮": 0.5,
+    "交通": 1.0,
+    "学习": 0.5,
+    "购物": 0.5,
+    "娱乐": 0.5,
+    "生活缴费": 1.0
+  },
+  "per_class_precision": {
+    "餐饮": 0.3333,
+    "交通": 1.0,
+    "学习": 1.0,
+    "购物": 0.5,
+    "娱乐": 1.0,
+    "生活缴费": 0.6667
+  },
+  "per_class_f1": {
+    "餐饮": 0.4,
+    "交通": 1.0,
+    "学习": 0.6667,
+    "购物": 0.5,
+    "娱乐": 0.6667,
+    "生活缴费": 0.8
+  },
+  "confusion_matrix": {
+    "餐饮": {
+      "餐饮": 1,
+      "交通": 0,
+      "学习": 0,
+      "购物": 0,
+      "娱乐": 0,
+      "生活缴费": 1
+    },
+    "交通": {
+      "餐饮": 0,
+      "交通": 2,
+      "学习": 0,
+      "购物": 0,
+      "娱乐": 0,
+      "生活缴费": 0
+    },
+    "学习": {
+      "餐饮": 0,
+      "交通": 0,
+      "学习": 1,
+      "购物": 1,
+      "娱乐": 0,
+      "生活缴费": 0
+    },
+    "购物": {
+      "餐饮": 1,
+      "交通": 0,
+      "学习": 0,
+      "购物": 1,
+      "娱乐": 0,
+      "生活缴费": 0
+    },
+    "娱乐": {
+      "餐饮": 1,
+      "交通": 0,
+      "学习": 0,
+      "购物": 0,
+      "娱乐": 1,
+      "生活缴费": 0
+    },
+    "生活缴费": {
+      "餐饮": 0,
+      "交通": 0,
+      "学习": 0,
+      "购物": 0,
+      "娱乐": 0,
+      "生活缴费": 2
+    }
+  },
+  "predictions": [
+    {
+      "text": "食堂午餐 米饭套餐",
+      "label": "餐饮",
+      "prediction": "生活缴费",
+      "confidence": 0.3778
+    },
+    {
+      "text": "奶茶店珍珠奶茶",
+      "label": "餐饮",
+      "prediction": "餐饮",
+      "confidence": 0.1667
+    },
+    {
+      "text": "公交卡充值乘车",
+      "label": "交通",
+      "prediction": "交通",
+      "confidence": 0.4475
+    },
+    {
+      "text": "地铁通勤出行",
+      "label": "交通",
+      "prediction": "交通",
+      "confidence": 0.287
+    },
+    {
+      "text": "购买教材课本",
+      "label": "学习",
+      "prediction": "购物",
+      "confidence": 0.254
+    },
+    {
+      "text": "打印课堂讲义资料",
+      "label": "学习",
+      "prediction": "学习",
+      "confidence": 0.2792
+    },
+    {
+      "text": "超市购买洗衣液",
+      "label": "购物",
+      "prediction": "购物",
+      "confidence": 0.287
+    },
+    {
+      "text": "网购衣服鞋子",
+      "label": "购物",
+      "prediction": "餐饮",
+      "confidence": 0.1667
+    },
+    {
+      "text": "电影院观看电影",
+      "label": "娱乐",
+      "prediction": "餐饮",
+      "confidence": 0.1667
+    },
+    {
+      "text": "游戏充值娱乐",
+      "label": "娱乐",
+      "prediction": "娱乐",
+      "confidence": 0.3765
+    },
+    {
+      "text": "手机话费充值",
+      "label": "生活缴费",
+      "prediction": "生活缴费",
+      "confidence": 0.3778
+    },
+    {
+      "text": "宿舍电费缴纳",
+      "label": "生活缴费",
+      "prediction": "生活缴费",
+      "confidence": 0.252
+    }
+  ],
+  "method": "Multinomial Naive Bayes, Laplace smoothing, fixed stratified holdout (2/class)",
+  "data_provenance": "48 synthetic examples; no real-user data, external dataset or pretrained model"
+}

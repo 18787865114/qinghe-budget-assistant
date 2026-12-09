@@ -1,0 +1,16 @@
+flowchart LR
+ U[学生用户] -->|模拟流水| A[青禾预算助手]
+ A -->|保存/查询| DB[(本地SQLite)]
+ A --> M[朴素贝叶斯分类器]
+ M -->|类别 置信度 依据词| U
+
+sequenceDiagram
+ participant U as 学生浏览器
+ participant API as HTTP API
+ participant M as 分类器/SQLite
+ U->>API: 提交描述与金额
+ API->>M: 分类并校验
+ M-->>U: 类别建议与置信度
+ U->>API: 确认或修正并保存
+ API->>M: 写入SQLite
+ M-->>U: 保存成功与复核状态

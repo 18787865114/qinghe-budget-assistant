@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青禾预算助手</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+<div class="brand">
+<span class="mark">青</span>
+<div>
+<b>青禾预算助手</b>
+<small>大学生预算与金融素养课程原型</small>
+</div>
+</div>
+<div class="demo">本地演示空间　·　模拟数据</div>
+</header>
+<main>
+<section class="welcome">
+<div>
+<p class="eyebrow">FINANCIAL WELLNESS / CAMPUS</p>
+<h1>让每一笔消费<br>
+<em>都有计划</em>
+</h1>
+<p class="sub">记录日常开支，看看预算进度，把储蓄目标拆成可行动的小步。</p>
+</div>
+<div class="hero-art">
+<div class="sun">
+</div>
+<div class="hill">
+</div>
+<div class="coin">¥</div>
+<div class="spark">✳</div>
+</div>
+</section>
+<div class="notice" id="disclaimer">
+</div>
+<section class="summary">
+<article class="card balance">
+<div class="label">本月已记录支出</div>
+<div class="money" id="total">¥0.00</div>
+<div class="micro">基于本地模拟流水</div>
+</article>
+<article class="card goal-card">
+<div class="label">储蓄目标　<span id="goal-name">
+</span>
+</div>
+<div class="goalrow">
+<strong id="goal-saved">¥0</strong>
+<span> / <span id="goal-target">¥0</span>
+</span>
+</div>
+<div class="progress">
+<span id="goal-progress">
+</span>
+</div>
+<div class="micro" id="goal-meta">
+</div>
+</article>
+<article class="card review-card">
+<div class="label">待人工确认</div>
+<div class="money" id="review-count">0</div>
+<div class="micro">新录入记录需人工复核</div>
+</article>
+</section>
+<section class="columns">
+<article class="panel">
+<div class="section-title">
+<div>
+<p class="eyebrow">MONTHLY PLAN</p>
+<h2>预算使用情况</h2>
+</div>
+<span class="pill">演示额度</span>
+</div>
+<div id="budgets" class="budget-list">
+</div>
+<details class="edit-section">
+<summary>调整分类预算</summary>
+<form id="budget-form">
+<label>类别<select id="budget-category">
+<option>餐饮</option>
+<option>交通</option>
+<option>学习</option>
+<option>购物</option>
+<option>娱乐</option>
+<option>生活缴费</option>
+</select>
+</label>
+<label>每月额度（元）<input id="budget-limit" type="number" min="0" max="1000000" step="0.01" required>
+</label>
+<button type="submit">保存额度</button>
+<p id="budget-message" role="status">
+</p>
+</form>
+</details>
+<details class="edit-section">
+<summary>设置模拟储蓄目标</summary>
+<p class="micro">已储蓄金额由用户手动填写，消费记录独立统计。</p>
+<form id="goal-form">
+<label>目标名称<input id="goal-edit-name" maxlength="120" required>
+</label>
+<label>目标金额（元）<input id="goal-edit-target" type="number" min="0.01" step="0.01" max="1000000" required>
+</label>
+<label>模拟已储蓄（元）<input id="goal-edit-saved" type="number" min="0" step="0.01" max="1000000" required>
+</label>
+<label>目标月份<input id="goal-edit-month" type="month" required>
+</label>
+<button type="submit">保存目标</button>
+<p id="goal-message" role="status">
+</p>
+</form>
+</details>
+</article>
+<article class="panel form-panel">
+<div class="section-title">
+<div>
+<p class="eyebrow">QUICK ENTRY</p>
+<h2>记录一笔支出</h2>
+</div>
+<span class="leaf">✳</span>
+</div>
+<form id="entry-form">
+<label>消费描述<input id="description" maxlength="120" placeholder="例如：食堂午餐、公交地铁" required>
+</label>
+<label>金额（元）<input id="amount" type="number" min="0.01" max="1000000" step="0.01" placeholder="0.00" required>
+</label>
+<div class="ai-box" id="ai-box">
+<span class="ai-icon">AI</span>
+<div>
+<b>智能分类建议</b>
+<p id="ai-result">输入描述后生成建议，提交前可人工选择类别。</p>
+</div>
+</div>
+<label>确认类别<select id="category" required>
+<option value="" disabled selected>请选择或等待AI建议</option>
+<option>餐饮</option>
+<option>交通</option>
+<option>学习</option>
+<option>购物</option>
+<option>娱乐</option>
+<option>生活缴费</option>
+</select>
+</label>
+<button class="submit" type="submit">保存到本地记录 <span>↗</span>
+</button>
+<div id="form-message" role="status">
+</div>
+</form>
+</article>
+</section>
+<section class="panel records">
+<div class="section-title">
+<div>
+<p class="eyebrow">RECENT ACTIVITY</p>
+<h2>最近记录</h2>
+</div>
+<span class="micro">每页显示30笔，可翻页查看历史</span>
+</div>
+<div class="record-controls"><label><input id="pending-only" type="checkbox"> 仅看待复核</label><div><button id="previous-page" type="button">上一页</button> <span id="record-page"></span> <button id="next-page" type="button">下一页</button></div></div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>消费描述</th>
+<th>分类</th>
+<th>金额</th>
+<th>AI建议</th>
+<th>记录时间</th>
+<th>人工复核</th>
+</tr>
+</thead>
+<tbody id="records">
+</tbody>
+</table>
+</div>
+<p id="records-message" role="status">
+</p>
+</section>
+<footer>青禾预算助手 · 金融科技课程设计原型　　所有数据为模拟数据，不接入银行账户、支付或真实资金交易。</footer>
+</main>
+<script src="/static/app.js">
+</script>
+</body>
+</html>

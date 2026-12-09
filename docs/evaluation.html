@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>青禾预算助手 · AI固定留出集评价</title><style>body{font-family:"Microsoft YaHei",sans-serif;background:#f4f7f0;color:#244a36;margin:40px auto;max-width:1400px;padding:25px}h1{font-size:34px}h2{font-size:24px}p{line-height:1.8}table{border-collapse:collapse;width:100%;background:#fff;font-size:17px}td,th{padding:12px;border:1px solid #dce5d9;text-align:left}th{background:#285e42;color:white}pre{white-space:pre-wrap;background:#fff;border:1px solid #dce5d9;border-radius:12px;padding:24px;font:17px/1.6 Consolas,"Microsoft YaHei",monospace}.notice{padding:18px;background:#f9ebcf;border-radius:12px}.metrics{display:flex;gap:18px}.metrics div{padding:20px 30px;background:#fff;border:1px solid #dce5d9;border-radius:14px;font-size:21px}.metrics b{display:block;font-size:34px}img{max-width:100%}.label{font-size:14px;color:#718473}</style><body><h1>青禾预算助手 · AI固定留出集评价</h1><p class="label">评估内容由 classifier.py 实际计算，详见 data/ai_metrics.json</p><div class="metrics"><div>模拟样本数<b>48</b></div><div>固定留出集<b>12</b></div><div>准确率<b>66.7%</b></div><div>宏平均 F1<b>0.6722</b></div></div><p class="notice">模拟样本规模较小，存在误分类与未覆盖词，结果仅用于课程原型验证。所有样本均为构造描述。</p><h2>逐条预测结果</h2><table><tr><th>模拟消费描述</th><th>期望类别</th><th>实际预测</th><th>置信度</th><th>结果</th></tr><tr><td>食堂午餐 米饭套餐</td><td>餐饮</td><td>生活缴费</td><td>37.8%</td><td>错误</td></tr><tr><td>奶茶店珍珠奶茶</td><td>餐饮</td><td>餐饮</td><td>16.7%</td><td>正确</td></tr><tr><td>公交卡充值乘车</td><td>交通</td><td>交通</td><td>44.8%</td><td>正确</td></tr><tr><td>地铁通勤出行</td><td>交通</td><td>交通</td><td>28.7%</td><td>正确</td></tr><tr><td>购买教材课本</td><td>学习</td><td>购物</td><td>25.4%</td><td>错误</td></tr><tr><td>打印课堂讲义资料</td><td>学习</td><td>学习</td><td>27.9%</td><td>正确</td></tr><tr><td>超市购买洗衣液</td><td>购物</td><td>购物</td><td>28.7%</td><td>正确</td></tr><tr><td>网购衣服鞋子</td><td>购物</td><td>餐饮</td><td>16.7%</td><td>错误</td></tr><tr><td>电影院观看电影</td><td>娱乐</td><td>餐饮</td><td>16.7%</td><td>错误</td></tr><tr><td>游戏充值娱乐</td><td>娱乐</td><td>娱乐</td><td>37.6%</td><td>正确</td></tr><tr><td>手机话费充值</td><td>生活缴费</td><td>生活缴费</td><td>37.8%</td><td>正确</td></tr><tr><td>宿舍电费缴纳</td><td>生活缴费</td><td>生活缴费</td><td>25.2%</td><td>正确</td></tr></table><h2>模型关键代码</h2><pre>&quot;&quot;&quot;本地消费分类模型。语料全部为人工构造的模拟数据。&quot;&quot;&quot;
+
+import argparse
+import json
+import math
+import re
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+LABELS = [&#x27;餐饮&#x27;, &#x27;交通&#x27;, &#x27;学习&#x27;, &#x27;购物&#x27;, &#x27;娱乐&#x27;, &#x27;生活缴费&#x27;]
+STOP_WORDS = {&#x27;消费&#x27;, &#x27;支付&#x27;, &#x27;订单&#x27;, &#x27;交易&#x27;, &#x27;微信&#x27;, &#x27;支付宝&#x27;, &#x27;使用&#x27;, &#x27;购买&#x27;}
+
+
+def tokens(text):
+    &quot;&quot;&quot;抽取中文二元片段及字母/数字词元，不需要外部分词库。&quot;&quot;&quot;
+    words = re.findall(r&#x27;[\u4e00-\u9fff]+|[a-z0-9]+&#x27;, text.lower())
+    result = []
+    for word in words:
+        if word in STOP_WORDS:
+            continue
+        if len(word) &gt; 2 and all(&#x27;\u4e00&#x27; &lt;= char &lt;= &#x27;\u9fff&#x27; for char in word):
+            result.extend(word[index:index + 2] for index in range(len(word) - 1))
+        else:
+            result.append(word)
+    return result
+
+
+def load_data():
+    return json.loads((ROOT / &#x27;data&#x27; / &#x27;transactions.json&#x27;).read_text(encoding=&#x27;utf-8&#x27;))
+
+
+def split_data(rows):
+    &quot;&quot;&quot;固定每类前两条为留出集，训练与评估互不混入。&quot;&quot;&quot;
+    train, test = [], []
+    counts = Counter()
+    for row in rows:
+        destination = test if counts[row[&#x27;label&#x27;]] &lt; 2 else train
+        destination.append(row)
+        counts[row[&#x27;label&#x27;]] += 1
+    return train, test
+
+
+class NaiveBayes:
+    def fit(self, rows):
+        self.documents = Counter()
+        self.words = {label: Counter() for label in LABELS}
+        for row in rows:
+            label = row[&#x27;label&#x27;]
+            self.documents[label] += 1
+            self.words[label].update(tokens(row[&#x27;text&#x27;]))
+        self.vocabulary = set().union(*(counter.keys() for counter in self.words.values()))
+        self.total_words = {label: sum(counter.values()) for label, counter in self.words.items()}
+        return self
+
+    def predict(self, text):
+        features = tokens(text)
+        # 未见词不属于已学习词表，忽略其似然，避免偏向训练词数较少的类别。
+        known = [token for token in features if token in self.vocabulary]
+        scores = {}
+        size = max(1, len(self.vocabulary))
+        document_count = sum(self.documents.values())
+        for label in LABELS:
+            score = math.log((self.documents[label] + 1) / (document_count + len(LABELS)))
+            for token in known:
+                score += math.log((self.words[label][token] + 1) / (self.total_words[label] + size))
+            scores[label] = score
+        maximum = max(scores.values())
+        probabilities = {label: math.exp(value - maximum) for label, value in scores.items()}
+        denominator = sum(probabilities.values())
+        ranked = sorted(
+            ((label, value / denominator) for label, value in probabilities.items()),
+            key=lambda item: item[1], reverse=True,
+        )
+        return {
+            &#x27;category&#x27;: ranked[0][0], &#x27;confidence&#x27;: round(ranked[0][1], 4),
+            &#x27;alternatives&#x27;: [{&#x27;category&#x27;: label, &#x27;confidence&#x27;: round(probability, 4)}
+                             for label, probability in ranked[:3]],
+            &#x27;keywords&#x27;: list(dict.fromkeys(known))[:5], &#x27;known_token_count&#x27;: len(known),
+            &#x27;needs_review&#x27;: ranked[0][1] &lt; 0.45 or not known,
+        }
+
+
+def evaluate():
+    train, test = split_data(load_data())
+    model = NaiveBayes().fit(train)
+    matrix = {label: {predicted: 0 for predicted in LABELS} for label in LABELS}
+    predictions = []
+    for row in test:
+        prediction = model.predict(row[&#x27;text&#x27;])
+        matrix[row[&#x27;label&#x27;]][prediction[&#x27;category&#x27;]] += 1
+        predictions.append({**row, &#x27;prediction&#x27;: prediction[&#x27;category&#x27;],
+                            &#x27;confidence&#x27;: prediction[&#x27;confidence&#x27;]})
+    recalls, precisions, f1_scores = {}, {}, {}
+    for label in LABELS:
+        true_positive = matrix[label][label]
+        actual = sum(matrix[label].values())
+        predicted = sum(matrix[source][label] for source in LABELS)
+        recall = true_positive / actual if actual else 0
+        precision = true_positive / predicted if predicted else 0
+        f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0
+        recalls[label] = round(recall, 4)
+        precisions[label] = round(precision, 4)
+        f1_scores[label] = round(f1, 4)
+    return {
+        &#x27;train_size&#x27;: len(train), &#x27;test_size&#x27;: len(test),
+        &#x27;accuracy&#x27;: round(sum(matrix[label][label] for label in LABELS) / len(test), 4),
+        &#x27;macro_f1&#x27;: round(sum(f1_scores.values()) / len(LABELS), 4),
+        &#x27;per_class_recall&#x27;: recalls, &#x27;per_class_precision&#x27;: precisions,
+        &#x27;per_class_f1&#x27;: f1_scores, &#x27;confusion_matrix&#x27;: matrix, &#x27;predictions&#x27;: predictions,
+        &#x27;method&#x27;: &#x27;Multinomial Naive Bayes, Laplace smoothing, fixed stratified holdout (2/class)&#x27;,
+        &#x27;data_provenance&#x27;: &#x27;48 synthetic examples; no real-user data, external dataset or pretrained model&#x27;,
+    }
+
+
+if __name__ == &#x27;__main__&#x27;:
+    parser = argparse.ArgumentParser(description=&#x27;运行固定留出集评估&#x27;)
+    parser.add_argument(&#x27;--evaluate&#x27;, action=&#x27;store_true&#x27;)
+    parser.parse_args()
+    print(json.dumps(evaluate(), ensure_ascii=False, indent=2))
+</pre></body></html>
