@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-10T00:09:21.588434+08:00",
+  "original_delivery": {
+    "file": "金融科技课程设计_本地完整交付.zip",
+    "bytes": 15946662,
+    "sha256": "c6a08a7de648921f68eeb2ae08418895d82437d44cefe5ad884f1553250bc396"
+  },
+  "original_source_package": {
+    "file": "完整程序作品包.zip",
+    "bytes": 751667,
+    "sha256": "07d22e1456717c13b3782755f7718be08c2a514622e14ae2f51fabc31d3c1fe8",
+    "contains_git": false
+  },
+  "import_commit": "706558e",
+  "history_scope": "2026-12-09源码快照导入后的真实操作记录，原始包缺少更早Git过程"
+}

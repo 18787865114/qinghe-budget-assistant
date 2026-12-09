@@ -1,0 +1,49 @@
+{
+  "method": "公开资料桌面研究，核对政府网站原文，建立需求与功能验收对应",
+  "sources": [
+    {
+      "id": "R1",
+      "title": "关于进一步规范大学生互联网消费贷款监督管理工作的通知",
+      "publisher": "中国政府网，来源为银保监会网站",
+      "date": "2021-02-24",
+      "url": "https://www.gov.cn/zhengce/zhengceku/2021-03/17/content_5593569.htm",
+      "excerpt": "全面引导树立正确消费观念。",
+      "analysis": "第二部分提出学生金融知识教育和科学理性消费观，支持校园预算教育场景。",
+      "http_status": 200,
+      "resolved_url": "https://www.gov.cn/zhengce/zhengceku/2021-03/17/content_5593569.htm",
+      "checked_at": "2026-12-10T00:09:21.588434+08:00",
+      "html_sha256": "b95008ec556f8ebbf5fb66ede3611340dec6a44176002d42382d3243021e5b15",
+      "html_bytes": 45641
+    },
+    {
+      "id": "R2",
+      "title": "中消协、团中央警示青年学生群体——理性消费 远离不良“校园贷”",
+      "publisher": "北京市人民政府门户网站，转载北京日报",
+      "date": "2023-03-31",
+      "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202303/t20230331_2948774.html",
+      "excerpt": "根据自身经济条件制定消费计划，合理安排生活支出",
+      "analysis": "青年学生消费提示直接支持分类预算和支出查询练习。",
+      "http_status": 200,
+      "resolved_url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202303/t20230331_2948774.html",
+      "checked_at": "2026-12-10T00:09:21.588434+08:00",
+      "html_sha256": "4fb0ca89647643ed317aa6ac80f1fe84573c71acd1fa27e36ef162167782dc31",
+      "html_bytes": 34218
+    },
+    {
+      "id": "R3",
+      "title": "中国人民银行发布《消费者金融素养调查分析报告（2021）》",
+      "publisher": "上海市金融主管部门网站，信息来源为人民银行",
+      "date": "2021-09-06",
+      "url": "https://jrj.sh.gov.cn/ZXYW178/20210906/fc36d97ee7e645bd8258a903cf9a72b3.html",
+      "excerpt": "老年人和青少年的金融素养水平相对较低",
+      "analysis": "全国成年消费者调查的背景信息支持金融教育选题。该网页记载有效样本118775、金融素养指数66.81。",
+      "http_status": 200,
+      "resolved_url": "https://jrj.sh.gov.cn/ZXYW178/20210906/fc36d97ee7e645bd8258a903cf9a72b3.html",
+      "checked_at": "2026-12-10T00:09:21.588434+08:00",
+      "html_sha256": "50d249f997318b228920fcd68173fc3b2a27c917a7ea508631b3eb04707e138f",
+      "html_bytes": 15612
+    }
+  ],
+  "scope": "政策、消费教育建议与全国成年消费者调查背景",
+  "fieldwork": "本项目尚未开展本校学生访谈或问卷"
+}
